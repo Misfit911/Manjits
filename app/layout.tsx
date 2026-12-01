@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DM_Sans } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { ShoppingCartDrawer } from "@/components/ShoppingCartDrawer";
+import { SiteChrome } from "@/components/SiteChrome";
 import { CartProvider } from "@/context/CartContext";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -12,18 +11,28 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
+const siteDescription =
+  "Demonstration online trade counter for Manjits Limited, an independent builders and plumbers merchant in Moseley, Birmingham.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Manjits Limited | Builders & Plumbers Merchant",
     template: "%s | Manjits Limited",
   },
-  description:
-    "Demonstration online trade counter for Manjits Limited, an independent builders and plumbers merchant in Moseley, Birmingham.",
+  description: siteDescription,
+  openGraph: {
+    title: "Manjits Limited | Builders & Plumbers Merchant",
+    description: siteDescription,
+    siteName: "Manjits Limited",
+    locale: "en_GB",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${dmSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-canvas font-sans text-ink">
         <a
           href="#main"
@@ -32,12 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <CartProvider>
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <ShoppingCartDrawer />
+          <SiteChrome>{children}</SiteChrome>
         </CartProvider>
       </body>
     </html>

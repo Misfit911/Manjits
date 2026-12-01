@@ -28,7 +28,7 @@ export function CategoryModal({
         aria-modal="true"
         aria-labelledby="category-modal-title"
         tabIndex={-1}
-        className="dialog-panel flex h-[100dvh] w-full flex-col bg-white shadow-xl outline-none sm:h-auto sm:max-h-[85vh] sm:max-w-3xl sm:rounded-xl"
+        className="dialog-panel flex h-[100dvh] w-full flex-col bg-white shadow-xl outline-none sm:h-auto sm:max-h-[85vh] sm:max-w-3xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div>
@@ -47,14 +47,14 @@ export function CategoryModal({
             <X className="h-5 w-5" />
           </button>
         </div>
-        <ul className="grid gap-2 overflow-y-auto p-4 sm:grid-cols-2">
+        <ul className="grid gap-3 overflow-y-auto p-4 sm:grid-cols-2">
           {category.subcategories.map((subcategory) => {
             const count = productCount(category.slug, subcategory.slug);
             return (
               <li key={subcategory.slug}>
                 <Link
                   href={`/shop/${category.slug}/${subcategory.slug}`}
-                  className="flex h-full flex-col rounded-lg border border-line px-4 py-3 transition hover:border-teal hover:bg-canvas"
+                  className="flex h-full flex-col border border-line px-4 py-3 transition hover:border-teal hover:bg-canvas"
                 >
                   <span className="font-semibold text-ink">{subcategory.name}</span>
                   <span className="mt-1 text-sm leading-5 text-muted">{subcategory.description}</span>

@@ -72,7 +72,7 @@ export function CatalogueBrowser({
           <DemoNotice />
         </div>
         {showQuotePanel ? (
-          <div className="mt-4 flex flex-col gap-3 rounded-lg bg-navy px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 bg-navy px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-cyan">Request a quote</p>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-white/85">
@@ -107,7 +107,7 @@ export function CatalogueBrowser({
           <div>
             <p className="mb-3 text-sm text-muted">Showing {visible.length}</p>
             {visible.length === 0 ? (
-              <div className="rounded-lg bg-white px-5 py-10 text-center ring-1 ring-line">
+              <div className="bg-white px-5 py-10 text-center ring-1 ring-line">
                 <p className="text-ink">
                   {products.length === 0 ? emptyMessage : "No sample products match these filters."}
                 </p>
@@ -126,7 +126,7 @@ export function CatalogueBrowser({
                 </div>
               </div>
             ) : (
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                 {visible.map((product) => (
                   <li key={product.id}>
                     <ProductCard product={product} />

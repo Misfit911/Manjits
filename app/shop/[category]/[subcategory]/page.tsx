@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 import { allSubcategoryParams, getSubcategory, productsIn } from "@/lib/catalog";
 
@@ -17,7 +18,15 @@ export async function generateMetadata({ params }: ShopProps): Promise<Metadata>
   return { title: match?.subcategory.name ?? "Catalogue" };
 }
 
-export default async function ShopPage({ params }: ShopProps) {
+export default function ShopPage({ params }: ShopProps) {
+  return (
+    <Suspense fallback={<p className="px-4 py-16 text-center text-muted">Loading catalogue…</p>}>
+      <ShopCatalogue params={params} />
+    </Suspense>
+  );
+}
+
+async function ShopCatalogue({ params }: ShopProps) {
   const { category, subcategory } = await params;
   const match = getSubcategory(category, subcategory);
   if (!match) notFound();

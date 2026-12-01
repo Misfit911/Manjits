@@ -857,3 +857,30 @@ export function allSubcategoryParams() {
     })),
   );
 }
+
+export function productPath(product: Product) {
+  return `/shop/${product.categorySlug}/${product.subcategorySlug}/${product.id}`;
+}
+
+export function allProductParams() {
+  return products.map((product) => ({
+    category: product.categorySlug,
+    subcategory: product.subcategorySlug,
+    product: product.id,
+  }));
+}
+
+export function relatedProducts(product: Product, limit = 4) {
+  const others = products.filter((item) => item.id !== product.id);
+  const sameSubcategory = others.filter(
+    (item) =>
+      item.categorySlug === product.categorySlug &&
+      item.subcategorySlug === product.subcategorySlug,
+  );
+  const sameCategory = others.filter(
+    (item) =>
+      item.categorySlug === product.categorySlug &&
+      item.subcategorySlug !== product.subcategorySlug,
+  );
+  return [...sameSubcategory, ...sameCategory].slice(0, limit);
+}

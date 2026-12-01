@@ -22,7 +22,7 @@ export function QuoteConfirmation({
         </a>{" "}
         if you need the trade counter today.
       </p>
-      <dl className="mt-6 space-y-3 rounded-lg bg-white p-5 text-sm ring-1 ring-line">
+      <dl className="mt-6 space-y-3 bg-white p-5 text-sm ring-1 ring-line">
         <Row label="Name" value={enquiry.name} />
         <Row label="Email" value={enquiry.email} />
         <Row label="Telephone" value={enquiry.telephone} />

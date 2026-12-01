@@ -5,11 +5,19 @@
   --foreground: #142b40;
 }
 
+@utility text-gradient {
+  @apply bg-linear-to-r from-cyan-400 via-sky-500 to-indigo-500 bg-clip-text text-transparent;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-grad-from: #22d3ee;
+  --color-grad-via: #0ea5e9;
+  --color-grad-to: #6366f1;
   --color-navy: #0f2744;
   --color-navy-mid: #163653;
+  --color-navy-ultra: #001327;
   --color-teal: #00b8b0;
   --color-cyan: #39c6d6;
   --color-canvas: #f4f7fa;
@@ -17,6 +25,10 @@
   --color-muted: #64748b;
   --color-line: #e2e8f0;
   --font-sans: var(--font-dm-sans), "Segoe UI", sans-serif;
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-grad-from via-grad-via to-grad-to bg-clip-text text-transparent;
 }
 
 html {

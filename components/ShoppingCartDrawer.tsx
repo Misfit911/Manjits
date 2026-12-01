@@ -68,7 +68,7 @@ export function ShoppingCartDrawer() {
             <ul className="mt-4 space-y-4">
               {entries.map((entry) => (
                 <li key={entry.product.id} className="flex gap-3 border-b border-line pb-4">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-canvas">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-canvas">
                     <Image src={entry.product.image} alt="" fill sizes="64px" className="object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">

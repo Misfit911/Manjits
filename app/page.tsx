@@ -5,7 +5,6 @@ import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { TradeDiy } from "@/components/TradeDiy";
 import { VisitStore } from "@/components/VisitStore";
-import { WhyManjits } from "@/components/WhyManjits";
 
 export default function Home({
   searchParams,
@@ -19,9 +18,8 @@ export default function Home({
         <CategoryFromQuery searchParams={searchParams} />
       </Suspense>
       <FeaturedProducts />
-      <WhyManjits />
-      <TradeDiy />
       <Services />
+      <TradeDiy />
       <VisitStore />
     </>
   );

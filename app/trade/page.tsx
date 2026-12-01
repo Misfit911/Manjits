@@ -48,15 +48,15 @@ export default function TradePage() {
       </section>
       <div className="mx-auto max-w-7xl px-4 py-10">
         <DemoNotice />
-        <ul className="mt-8 grid gap-4 md:grid-cols-2">
+        <ul className="mt-8 grid gap-3 md:grid-cols-2">
           {points.map((point) => (
-            <li key={point.title} className="rounded-lg bg-white p-5 ring-1 ring-line">
+            <li key={point.title} className="bg-white p-5 ring-1 ring-line">
               <h2 className="font-semibold text-ink">{point.title}</h2>
               <p className="mt-2 text-sm leading-6 text-muted">{point.text}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex flex-col gap-4 rounded-lg bg-white p-5 ring-1 ring-line sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 bg-white p-5 ring-1 ring-line sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm leading-6 text-ink">
             <a href={`tel:${business.phoneTel}`} className="inline-flex items-center gap-2 font-semibold hover:underline">
               <Phone className="h-4 w-4 text-teal" aria-hidden />

@@ -20,7 +20,7 @@ export function OrderConfirmation({
         This order was not sent to Manjits and no payment was taken. Reference{" "}
         <strong className="text-ink">{order.reference}</strong>.
       </p>
-      <div className="mt-6 rounded-lg bg-white p-5 ring-1 ring-line">
+      <div className="mt-6 bg-white p-5 ring-1 ring-line">
         <h2 className="font-semibold text-ink">Order summary</h2>
         <ul className="mt-4 divide-y divide-line">
           {order.lines.map((line) => (
@@ -48,7 +48,7 @@ export function OrderConfirmation({
           </div>
         </dl>
       </div>
-      <div className="mt-4 rounded-lg bg-white p-5 ring-1 ring-line">
+      <div className="mt-4 bg-white p-5 ring-1 ring-line">
         <h2 className="font-semibold text-ink">{delivery ? "Delivery requested" : "Collection"}</h2>
         {delivery && order.fulfilment.method === "delivery" ? (
           <p className="mt-2 text-sm leading-6 text-ink">

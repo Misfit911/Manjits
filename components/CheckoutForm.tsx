@@ -187,7 +187,7 @@ export function CheckoutForm({ submitted }: { submitted: boolean }) {
                 type="button"
                 disabled={!done}
                 onClick={() => setStep(number)}
-                className={`w-full rounded-md px-3 py-2 text-left text-sm ${
+                className={`w-full px-3 py-2 text-left text-sm ${
                   current ? "bg-navy text-white" : done ? "bg-white text-navy ring-1 ring-teal" : "bg-white text-muted ring-1 ring-line"
                 }`}
               >
@@ -198,7 +198,7 @@ export function CheckoutForm({ submitted }: { submitted: boolean }) {
         })}
       </ol>
 
-      <div className="mt-6 rounded-lg bg-white p-5 ring-1 ring-line">
+      <div className="mt-6 bg-white p-5 ring-1 ring-line">
         {step === 1 ? (
           <div className="grid gap-4">
             <Field label="Full name" error={errors.name} id="name">
@@ -218,14 +218,14 @@ export function CheckoutForm({ submitted }: { submitted: boolean }) {
             <fieldset>
               <legend className={labelClass}>Fulfilment</legend>
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className={`rounded-md border p-4 ${form.method === "collection" ? "border-teal bg-cyan/10" : "border-line"}`}>
+                <label className={`border p-4 ${form.method === "collection" ? "border-teal bg-cyan/10" : "border-line"}`}>
                   <input type="radio" name="method" className="mr-2 accent-teal" checked={form.method === "collection"} onChange={() => update("method", "collection")} />
                   <span className="font-semibold text-ink">Collect from Manjits</span>
                   <span className="mt-2 block text-sm leading-6 text-muted">
                     {business.name}, {business.addressSingle}. No illustrative delivery charge is added.
                   </span>
                 </label>
-                <label className={`rounded-md border p-4 ${form.method === "delivery" ? "border-teal bg-cyan/10" : "border-line"}`}>
+                <label className={`border p-4 ${form.method === "delivery" ? "border-teal bg-cyan/10" : "border-line"}`}>
                   <input type="radio" name="method" className="mr-2 accent-teal" checked={form.method === "delivery"} onChange={() => update("method", "delivery")} />
                   <span className="font-semibold text-ink">Request delivery</span>
                   <span className="mt-2 block text-sm leading-6 text-muted">{illustrativeDeliveryNote}</span>
@@ -287,7 +287,7 @@ export function CheckoutForm({ submitted }: { submitted: boolean }) {
                 : `Collection from ${business.addressSingle}.`}
             </p>
             {step === 4 ? (
-              <p className="mt-4 rounded-md bg-canvas px-3 py-2 text-sm leading-6 text-ink">
+              <p className="mt-4 bg-canvas px-3 py-2 text-sm leading-6 text-ink">
                 Completing this step creates a demonstration reference only. It does not place a live order with Manjits.
               </p>
             ) : null}

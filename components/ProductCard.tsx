@@ -1,72 +1,87 @@
 "use client";
 
+import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { QuantitySelector } from "@/components/QuantitySelector";
-import { buttonClass } from "@/components/ui";
 import { useCart } from "@/context/CartContext";
+import { productPath } from "@/lib/catalog";
 import { availabilityLabel } from "@/lib/labels";
 import { formatGbp } from "@/lib/money";
 import type { Product } from "@/lib/types";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
-  const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const priced = product.purchaseMode === "priced" && product.priceExVat !== null;
+  const href = productPath(product);
 
   function addToBasket() {
-    addItem(product.id, quantity);
+    addItem(product.id, 1);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
   }
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-line">
-      <div className="relative aspect-[4/3] bg-canvas">
+    <article className="flex aspect-[9/16] w-full flex-col overflow-hidden bg-white ">
+      <Link href={href} aria-label={product.name} className="relative min-h-0 flex-1 bg-canvas">
         <Image
           src={product.image}
-          alt={product.name}
+          alt=""
           fill
-          sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw"
+          sizes="(min-width:1280px) 220px, 45vw"
           className="object-cover"
         />
-        <span className="absolute left-3 top-3 rounded bg-navy/90 px-2 py-1 text-xs font-medium text-white">
+        <span className="absolute left-2 top-2 bg-navy/85 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
           Sample
         </span>
-      </div>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="text-base font-semibold leading-6 text-ink">{product.name}</h3>
-        <p className="mt-1 text-xs text-muted">SKU {product.sku}</p>
-        {priced ? (
-          <p className="mt-3 text-xl font-semibold text-ink">
-            {formatGbp(product.priceExVat ?? 0)}
-            <span className="ml-2 text-xs font-medium text-muted">EX VAT</span>
-          </p>
-        ) : (
-          <p className="mt-3 text-lg font-semibold text-ink">Price on enquiry</p>
-        )}
-        <p className="mt-1 text-xs text-muted">
-          {product.unit}
-          {priced ? " · illustrative price" : " · the team confirms the price"}
-        </p>
-        <p className="mt-3">
-          <span className="rounded-full bg-cyan/15 px-2 py-1 text-xs font-medium text-ink">
-            Sample · {availabilityLabel[product.availability]}
-          </span>
-        </p>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+      </Link>
+      <div className="p-2.5">
+        <h3 className="line-clamp-2 text-sm font-semibold leading-4 text-ink">
+          <Link href={href} className="hover:text-navy">
+            {product.name}
+          </Link>
+        </h3>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            {priced ? (
+              <p className="truncate text-sm font-semibold text-ink">
+                {formatGbp(product.priceExVat ?? 0)}
+                <span className="ml-1 text-[10px] font-medium text-muted">ex VAT</span>
+              </p>
+            ) : (
+              <p className="truncate text-xs font-semibold text-ink">Price on enquiry</p>
+            )}
+            <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] text-muted">
+              <span
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                  product.availability === "in_stock"
+                    ? "bg-teal"
+                    : product.availability === "low_stock"
+                      ? "bg-cyan"
+                      : "bg-muted"
+                }`}
+                aria-hidden
+              />
+              Sample · {availabilityLabel[product.availability]}
+            </p>
+          </div>
           {priced ? (
-            <>
-              <QuantitySelector value={quantity} onChange={setQuantity} />
-              <button type="button" onClick={addToBasket} className={`${buttonClass("primary")} flex-1`}>
-                {added ? "Added" : "Add to basket"}
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={addToBasket}
+              aria-label={added ? "Added to basket" : `Add ${product.name} to basket`}
+              className="grid h-8 w-8 shrink-0 place-items-center bg-teal text-navy transition hover:bg-cyan"
+            >
+              <ShoppingCart className="h-4 w-4" aria-hidden />
+            </button>
           ) : (
-            <Link href={`/quote?product=${product.id}`} className={`${buttonClass("primary")} w-full`}>
-              Request a quote
+            <Link
+              href={`/quote?product=${product.id}`}
+              aria-label={`Request a quote for ${product.name}`}
+              className="grid h-8 w-8 shrink-0 place-items-center bg-teal text-navy transition hover:bg-cyan"
+            >
+              <ShoppingCart className="h-4 w-4" aria-hidden />
             </Link>
           )}
         </div>

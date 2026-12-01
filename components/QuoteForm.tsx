@@ -143,7 +143,7 @@ export function QuoteForm({ product, intent, departmentName, submitted }: QuoteF
       <div className="mt-4">
         <DemoNotice />
       </div>
-      <form onSubmit={submit} className="mt-6 grid gap-4 rounded-lg bg-white p-5 ring-1 ring-line" noValidate>
+      <form onSubmit={submit} className="mt-6 grid gap-4 bg-white p-5 ring-1 ring-line" noValidate>
         <Field id="quote-name" label="Full name" error={errors.name}>
           <input id="quote-name" value={name} onChange={(event) => setName(event.target.value)} className={fieldClass} autoComplete="name" />
         </Field>

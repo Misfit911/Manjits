@@ -6,7 +6,7 @@ export function DemoNotice({ compact = false }: { compact?: boolean }) {
       className={
         compact
           ? "text-xs leading-5 text-muted"
-          : "rounded-md border border-cyan/50 bg-white px-3 py-2 text-sm leading-6 text-ink"
+          : "border border-cyan/50 bg-white px-3 py-2 text-sm leading-6 text-ink"
       }
     >
       {demoNotice}

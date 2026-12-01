@@ -3,32 +3,30 @@ import { ButtonLink } from "@/components/ui";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
+    <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden sm:min-h-[36rem] lg:min-h-[40rem]">
       <Image
-        src="/images/hero.jpg"
-        alt=""
+        src="/images/home/yard.jpg"
+        alt="Timber stacked in a merchant yard"
         fill
         priority
         sizes="100vw"
-        className="object-cover"
+        className="object-cover object-[center_45%]"
       />
-      <div className="absolute inset-0 bg-navy/75" />
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:py-28">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-cyan">
-          Moseley, Birmingham
-        </p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-          Everything You Need to Build, Fix & Improve.
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-white/85">
-          Your local family-run builders and plumbers merchant in Moseley. Quality materials,
-          a helpful trade counter, and collection or delivery.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/#featured">Explore products</ButtonLink>
-          <ButtonLink href="/#categories" variant="outline">
-            Shop categories
-          </ButtonLink>
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/45 to-navy/15" />
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-10 sm:items-center sm:py-20">
+        <div className="max-w-xl tracking-wide">
+          <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Building Supplies Made Simple.
+          </h1>
+          <p className="mt-4 max-w-md text-base text-white/90 sm:text-lg">
+            Your local builders&apos; and plumbers&apos; merchant in Moseley.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/#featured">Shop Products</ButtonLink>
+            <ButtonLink href="/#categories" variant="outline">
+              Explore Categories
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </section>

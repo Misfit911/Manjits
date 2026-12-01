@@ -30,7 +30,7 @@ export function ProductFilters({
 
   return (
     <form
-      className="space-y-5 rounded-lg bg-white p-4 shadow-sm ring-1 ring-line"
+      className="space-y-5 bg-white p-4 shadow-sm ring-1 ring-line"
       onSubmit={(event) => event.preventDefault()}
     >
       <div className="flex items-center justify-between">

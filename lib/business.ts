@@ -14,7 +14,7 @@ export const business = {
     { label: "Sunday", value: "Closed" },
   ],
   hoursNote:
-    "Public listings differ — call the trade counter to confirm today’s hours.",
+    "Call the trade counter anytime during working hours for enquiries.",
   copyrightYear: 2026,
 } as const;
 
